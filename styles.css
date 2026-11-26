@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  --obsidian: #090a09;
+  --champagne: #d8c5a0;
+  --ivory: #f2eee6;
+  --muted: #a7a097;
+  --emerald: #8b9f85;
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; min-height: 100%; background: var(--obsidian); }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--obsidian);
+  color: var(--ivory);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+
+.gateway {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--obsidian);
+}
+
+.masthead {
+  position: relative;
+  z-index: 2;
+  padding: clamp(19px, 2.2vh, 27px) 24px clamp(17px, 2vh, 24px);
+  text-align: center;
+}
+
+.overline, .tagline, .craft, .panel-theme, .panel-index, .panel-invitation, .colophon, .chart-caption {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.overline {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: .24em;
+}
+
+.masthead h1 {
+  margin: 0;
+  color: var(--ivory);
+  font-family: "Bodoni MT", "Didot", "Times New Roman", serif;
+  font-size: clamp(31px, 4vw, 46px);
+  font-weight: 400;
+  letter-spacing: .19em;
+  line-height: 1.05;
+  text-indent: .19em;
+}
+
+.tagline {
+  margin: 8px 0 0;
+  color: var(--champagne);
+  font-size: 8px;
+  letter-spacing: .25em;
+}
+
+.craft {
+  margin: 7px 0 0;
+  color: #827d74;
+  font-family: "Bodoni MT", "Didot", "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .055em;
+  text-transform: none;
+}
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  padding: 0 18px;
+  gap: 10px;
+}
+
+.brand-panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  align-items: flex-end;
+  isolation: isolate;
+  border: 1px solid rgb(216 197 160 / 15%);
+  background: #141412;
+  text-decoration: none;
+  transition: border-color .35s ease, transform .55s cubic-bezier(.2, .75, .25, 1);
+}
+
+.brand-panel:hover { border-color: rgb(216 197 160 / 52%); }
+.brand-panel:focus-visible { z-index: 3; outline: 2px solid var(--champagne); outline-offset: 3px; }
+
+.panel-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2, .75, .25, 1), filter .5s ease;
+}
+
+.thorne .panel-image { object-position: 57% center; }
+.sordo .panel-image { object-position: 50% 38%; }
+.coil .panel-image { object-position: 50% 42%; }
+
+.brand-panel:hover .panel-image { transform: scale(1.035); }
+
+.panel-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 9 8 / 7%) 8%, rgb(8 9 8 / 4%) 38%, rgb(8 9 8 / 70%) 100%);
+  pointer-events: none;
+}
+
+.coil .panel-shade { background: linear-gradient(180deg, rgb(8 9 8 / 8%) 2%, rgb(8 9 8 / 3%) 40%, rgb(8 9 8 / 87%) 100%); }
+
+.panel-index {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  color: rgb(242 238 230 / 76%);
+  font-size: 8px;
+  letter-spacing: .17em;
+  text-shadow: 0 1px 10px #000;
+}
+
+.panel-copy {
+  display: grid;
+  width: 100%;
+  padding: 0 clamp(16px, 2vw, 29px) clamp(23px, 4vh, 38px);
+  text-align: center;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 55%);
+}
+
+.panel-theme {
+  margin-bottom: 8px;
+  color: var(--champagne);
+  font-size: 8px;
+  letter-spacing: .25em;
+}
+
+.panel-brand {
+  font-family: "Bodoni MT", "Didot", "Times New Roman", serif;
+  font-size: clamp(29px, 4.4vw, 47px);
+  font-weight: 400;
+  letter-spacing: .15em;
+  line-height: 1;
+  text-indent: .15em;
+}
+
+.sordo .panel-brand { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; letter-spacing: .23em; }
+.coil .panel-brand { color: #eef0f2; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; letter-spacing: .3em; }
+
+.panel-invitation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+  color: rgb(242 238 230 / 88%);
+  font-size: 8px;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.arrow { color: var(--champagne); font-size: 13px; transition: transform .3s ease; }
+.brand-panel:hover .arrow { transform: translate(2px, -2px); }
+
+.chart-frame {
+  position: absolute;
+  top: 14%;
+  left: 9%;
+  display: grid;
+  width: 82%;
+  overflow: hidden;
+  border: 1px solid rgb(216 197 160 / 45%);
+  background: rgb(8 9 8 / 96%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 42%);
+}
+
+.chart-frame img { display: block; width: 100%; height: auto; }
+
+.chart-caption {
+  padding: 7px 5px 8px;
+  color: var(--emerald);
+  font-size: 6px;
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.colophon {
+  padding: 15px 20px 17px;
+  color: #a9a293;
+  font-size: 8px;
+  letter-spacing: .23em;
+  text-align: center;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 10px 12px;
+  transform: translateY(-150%);
+  background: var(--ivory);
+  color: var(--obsidian);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+@media (min-width: 1500px) {
+  .brands { padding-right: 24px; padding-left: 24px; gap: 14px; }
+  .panel-copy { padding-bottom: 44px; }
+}
+
+@media (max-width: 680px) {
+  .gateway { min-height: 100svh; grid-template-rows: auto 1fr auto; }
+  .masthead { padding: 21px 16px 20px; }
+  .overline { font-size: 7px; }
+  .masthead h1 { font-size: clamp(29px, 9vw, 37px); }
+  .tagline { margin-top: 7px; font-size: 7px; }
+  .craft { margin-top: 7px; font-size: 9px; }
+  .brands { grid-template-columns: minmax(0, 1fr); padding: 0 12px; gap: 10px; }
+  .brand-panel { min-height: 66svh; }
+  .panel-copy { padding: 0 20px 28px; }
+  .panel-theme { font-size: 9px; }
+  .panel-brand { font-size: clamp(34px, 12vw, 46px); }
+  .panel-invitation { font-size: 9px; }
+  .chart-frame { top: 9%; left: 7%; width: 86%; }
+  .chart-caption { padding: 8px 5px; font-size: 7px; }
+  .colophon { padding: 16px 12px 18px; font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
