@@ -253,3 +253,23 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.charmcove-card {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid rgb(216 197 160 / 30%);
+  background: #211913;
+  color: var(--ivory);
+  font-size: .9rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.charmcove-card strong { font-family: "Bodoni MT", "Didot", Georgia, serif; font-size: 1.5rem; font-weight: 400; }
+.charmcove-label, .charmcove-cta { color: var(--champagne); }
+.charmcove-label { font-size: .75rem; letter-spacing: .1em; }
+.charmcove-cta { text-decoration: underline; text-underline-offset: .2em; }
+.charmcove-card:hover { border-color: var(--champagne); }
+.charmcove-card:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
